@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mortgage Calculator | Rosali Zaldivar Carvajal</title>
+
+  <style>
+    :root{
+      --purple:#1e0126;
+      --gold:#d4af37;
+      --paper:#ffffff;
+      --ink:#111111;
+      --muted:rgba(0,0,0,0.62);
+      --line:rgba(0,0,0,0.12);
+      --soft:#f6f4f7;
+      --radius:14px;
+      --shadow:0 12px 28px rgba(0,0,0,0.08);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--ink);
+      background:var(--soft);
+      line-height:1.35;
+    }
+
+    a{ color:inherit; }
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      padding:18px 16px 60px;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(246,244,247,0.94);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(0,0,0,0.08);
+    }
+
+    .nav{
+      max-width:1100px;
+      margin:0 auto;
+      padding:12px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width:220px;
+    }
+
+    .mark{
+      width:42px;
+      height:42px;
+      border-radius:999px;
+      border:2px solid var(--gold);
+      background:var(--purple);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      user-select:none;
+    }
+
+    .mark span{
+      color:#fff;
+      font-weight:700;
+      letter-spacing:2px;
+      font-size:12px;
+      padding-left:2px;
+    }
+
+    .brandtext{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+
+    .brandtext strong{
+      color:var(--purple);
+      font-size:13px;
+      letter-spacing:0.04em;
+      text-transform:uppercase;
+    }
+
+    .brandtext small{
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .menu{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      align-items:center;
+      justify-content:flex-end;
+    }
+
+    .menu a{
+      text-decoration:none;
+      font-size:13px;
+      color:rgba(0,0,0,0.72);
+      padding:8px 10px;
+      border-radius:10px;
+    }
+
+    .menu a:hover{
+      background:rgba(30,1,38,0.06);
+      color:var(--ink);
+    }
+
+    .pagehead{
+      margin:18px 0 14px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .pagehead h1{
+      margin:0;
+      font-size:26px;
+      color:var(--purple);
+      letter-spacing:0.01em;
+    }
+
+    .pagehead p{
+      margin:6px 0 0;
+      max-width:680px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .share{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      color:rgba(0,0,0,0.7);
+      font-size:12px;
+      white-space:nowrap;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid rgba(212,175,55,0.60);
+      background:rgba(212,175,55,0.10);
+      padding:8px 10px;
+      border-radius:999px;
+      font-weight:700;
+      color:#2b0a33;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:14px;
+      align-items:start;
+    }
+
+    .card{
+      background:var(--paper);
+      border:1px solid rgba(0,0,0,0.10);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .card-head{
+      background:var(--purple);
+      color:#fff;
+      padding:16px 18px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+    }
+
+    .card-head h2{
+      margin:0;
+      font-size:16px;
+      color:var(--gold);
+      letter-spacing:0.02em;
+    }
+
+    .card-head .sub{
+      margin:6px 0 0;
+      color:rgba(255,255,255,0.78);
+      font-size:12px;
+      max-width:520px;
+    }
+
+    .card-body{
+      padding:16px 18px 18px;
+    }
+
+    .form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+
+    .field{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:10px 10px 12px;
+      background:#fff;
+    }
+
+    .field label{
+      display:block;
+      font-size:11px;
+      color:rgba(0,0,0,0.62);
+      text-transform:uppercase;
+      letter-spacing:0.10em;
+      margin:0 0 6px;
+    }
+
+    .input{
+      width:100%;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid rgba(0,0,0,0.14);
+      outline:none;
+      font-size:14px;
+      color:var(--ink);
+      background:#fff;
+    }
+
+    .input:focus{
+      border-color:rgba(212,175,55,0.85);
+      box-shadow:0 0 0 4px rgba(212,175,55,0.12);
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+
+    .hint{
+      margin-top:6px;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+
+    .btn{
+      appearance:none;
+      border:1px solid rgba(0,0,0,0.16);
+      background:#fff;
+      color:var(--ink);
+      padding:10px 12px;
+      border-radius:12px;
+      font-weight:700;
+      cursor:pointer;
+      font-size:13px;
+    }
+
+    .btn.primary{
+      border-color:rgba(212,175,55,0.65);
+      background:linear-gradient(180deg, rgba(212,175,55,0.98), rgba(212,175,55,0.88));
+      color:#140018;
+    }
+
+    .btn:hover{ transform:translateY(-1px); }
+    .btn:active{ transform:translateY(0px); }
+
+    .results{
+      display:grid;
+      gap:12px;
+    }
+
+    .metric{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+      padding:14px 14px 12px;
+    }
+
+    .metric .k{
+      font-size:11px;
+      color:rgba(0,0,0,0.62);
+      text-transform:uppercase;
+      letter-spacing:0.10em;
+    }
+
+    .metric .v{
+      margin-top:6px;
+      font-size:26px;
+      font-weight:800;
+      color:var(--purple);
+      letter-spacing:0.01em;
+    }
+
+    .metric .s{
+      margin-top:4px;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .mini{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+
+    .lineitem{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px 10px;
+      background:#fff;
+    }
+
+    .lineitem .k{
+      font-size:11px;
+      color:rgba(0,0,0,0.62);
+      text-transform:uppercase;
+      letter-spacing:0.10em;
+    }
+    .lineitem .v{
+      margin-top:6px;
+      font-size:16px;
+      font-weight:800;
+      color:var(--ink);
+    }
+
+    .barwrap{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+      background:#fff;
+    }
+
+    .barhead{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:flex-end;
+      margin-bottom:10px;
+    }
+
+    .barhead .t{
+      font-weight:800;
+      color:var(--ink);
+      font-size:13px;
+    }
+
+    .barhead .p{
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .bar{
+      width:100%;
+      height:12px;
+      background:rgba(0,0,0,0.06);
+      border-radius:999px;
+      overflow:hidden;
+      display:flex;
+    }
+
+    .seg{
+      height:100%;
+      min-width:0;
+    }
+
+    .seg.pi{ background:rgba(30,1,38,0.85); }
+    .seg.tax{ background:rgba(212,175,55,0.95); }
+    .seg.hoi{ background:rgba(30,1,38,0.35); }
+    .seg.pmi{ background:rgba(212,175,55,0.55); }
+    .seg.hoa{ background:rgba(0,0,0,0.35); }
+
+    .legend{
+      margin-top:10px;
+      display:grid;
+      gap:8px;
+    }
+
+    .legrow{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      font-size:12px;
+      color:rgba(0,0,0,0.72);
+    }
+
+    .tag{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .swatch{
+      width:10px;
+      height:10px;
+      border-radius:3px;
+      display:inline-block;
+    }
+
+    .swatch.pi{ background:rgba(30,1,38,0.85); }
+    .swatch.tax{ background:rgba(212,175,55,0.95); }
+    .swatch.hoi{ background:rgba(30,1,38,0.35); }
+    .swatch.pmi{ background:rgba(212,175,55,0.55); }
+    .swatch.hoa{ background:rgba(0,0,0,0.35); }
+
+    .section{
+      margin-top:14px;
+    }
+
+    .section h3{
+      margin:0 0 6px;
+      font-size:18px;
+      color:var(--purple);
+    }
+
+    .section p{
+      margin:0 0 12px;
+      color:var(--muted);
+      font-size:13px;
+      max-width:900px;
+    }
+
+    .tablecard{
+      background:#fff;
+      border:1px solid rgba(0,0,0,0.10);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .tablehead{
+      background:rgba(30,1,38,0.06);
+      padding:12px 14px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .tablehead strong{
+      color:var(--ink);
+      font-size:13px;
+      letter-spacing:0.02em;
+    }
+
+    .tablehead small{
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .tablewrap{
+      overflow:auto;
+    }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      min-width:980px;
+      font-size:12px;
+    }
+
+    th, td{
+      padding:12px 12px;
+      border-bottom:1px solid var(--line);
+      border-right:1px solid var(--line);
+      vertical-align:top;
+      text-align:left;
+      background:#fff;
+    }
+
+    th{
+      position:sticky;
+      top:0;
+      z-index:1;
+      background:var(--purple);
+      color:#fff;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:0.10em;
+      white-space:nowrap;
+    }
+
+    tr td:last-child, tr th:last-child{ border-right:none; }
+    tbody tr:last-child td{ border-bottom:none; }
+
+    .pill{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(212,175,55,0.60);
+      background:rgba(212,175,55,0.10);
+      color:#2b0a33;
+      font-weight:800;
+      white-space:nowrap;
+    }
+
+    .footnote{
+      padding:12px 14px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:12px;
+      background:#fff;
+    }
+
+    .footer{
+      margin-top:16px;
+      border-top:1px solid rgba(0,0,0,0.10);
+      padding-top:14px;
+      color:rgba(0,0,0,0.70);
+      font-size:12px;
+    }
+
+    .footer a{
+      text-decoration:none;
+      border-bottom:1px solid rgba(212,175,55,0.65);
+    }
+
+    .footer a:hover{
+      border-bottom-color:rgba(30,1,38,0.70);
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:999;
+    }
+
+    .modal.open{ display:flex; }
+
+    .modalcard{
+      width:min(980px, 100%);
+      max-height:85vh;
+      overflow:hidden;
+      border-radius:18px;
+      background:#fff;
+      border:1px solid rgba(0,0,0,0.10);
+      box-shadow:0 16px 40px rgba(0,0,0,0.22);
+      display:flex;
+      flex-direction:column;
+    }
+
+    .modalhead{
+      background:var(--purple);
+      padding:14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    .modalhead .t{
+      color:var(--gold);
+      font-weight:800;
+      font-size:14px;
+      letter-spacing:0.02em;
+    }
+
+    .xbtn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,0.20);
+      background:transparent;
+      color:#fff;
+      padding:8px 10px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:800;
+      font-size:12px;
+    }
+
+    .modalbody{
+      padding:12px 14px 14px;
+      overflow:auto;
+    }
+
+    table.amt{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      border:1px solid var(--line);
+      border-radius:14px;
+      overflow:hidden;
+      font-size:12px;
+      min-width:0;
+    }
+
+    table.amt th, table.amt td{
+      padding:10px 10px;
+      border-bottom:1px solid var(--line);
+      border-right:1px solid var(--line);
+      text-align:right;
+      white-space:nowrap;
+    }
+    table.amt th{
+      background:rgba(30,1,38,0.06);
+      color:rgba(0,0,0,0.72);
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:0.08em;
+      font-size:10px;
+    }
+    table.amt td:first-child, table.amt th:first-child{ text-align:left; }
+    table.amt th:last-child, table.amt td:last-child{ border-right:none; }
+    table.amt tr:last-child td{ border-bottom:none; }
+
+    @media (max-width: 980px){
+      .grid{ grid-template-columns:1fr; }
+      table{ min-width:980px; }
+    }
+
+    @media (max-width: 560px){
+      .form{ grid-template-columns:1fr; }
+      .mini{ grid-template-columns:1fr; }
+      .menu{ display:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="nav">
+      <div class="brand">
+        <div class="mark" aria-label="RZC"><span>RZC</span></div>
+        <div class="brandtext">
+          <strong>Mortgage Center</strong>
+          <small>Rosali Zaldivar Carvajal | The Agency Team</small>
+        </div>
+      </div>
+
+      <div class="menu" aria-label="Top navigation">
+        <a href="#calculator">Mortgage Calculator</a>
+        <a href="#mortgages">Mortgage Types</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="share">
+        <span class="chip">Share</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="pagehead">
+      <div>
+        <h1>Mortgage Calculator</h1>
+        <p>Estimate your monthly mortgage payment and property taxes. Add homeowner's insurance, PMI, and HOA fees for a more complete estimate.</p>
+      </div>
+      <div class="share">
+        <span style="color:rgba(0,0,0,0.62);">Powered by</span>
+        <span style="font-weight:800; color:var(--purple);">RZC</span>
+      </div>
+    </div>
+
+    <div class="grid" id="calculator">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Inputs</h2>
+            <div class="sub">Use current rates as an estimate. Your lender will confirm final numbers.</div>
+          </div>
+          <div class="sub" style="text-align:right;">
+            Save as PDF using your browser print option.
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="form">
+            <div class="field">
+              <label for="price">List Price</label>
+              <input class="input" id="price" inputmode="decimal" value="400000" />
+              <div class="hint">Example: 400000</div>
+            </div>
+
+            <div class="field">
+              <label>Down Payment</label>
+              <div class="split">
+                <div>
+                  <input class="input" id="downAmt" inputmode="decimal" value="80000" />
+                  <div class="hint">Amount ($)</div>
+                </div>
+                <div>
+                  <input class="input" id="downPct" inputmode="decimal" value="20" />
+                  <div class="hint">Percentage (%)</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Loan Term</label>
+              <div class="split">
+                <div>
+                  <input class="input" id="termMonths" inputmode="numeric" value="360" />
+                  <div class="hint">Months</div>
+                </div>
+                <div>
+                  <input class="input" id="termYears" inputmode="numeric" value="30" />
+                  <div class="hint">Years</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="rate">Annual Interest Rate (%)</label>
+              <input class="input" id="rate" inputmode="decimal" value="5.98" />
+              <div class="hint">Example: 5.98</div>
+            </div>
+
+            <div class="field">
+              <label for="taxYear">Annual Property Tax ($)</label>
+              <input class="input" id="taxYear" inputmode="decimal" value="2800" />
+              <div class="hint">Monthly tax will be calculated</div>
+            </div>
+
+            <div class="field">
+              <label>More Options</label>
+              <div class="split">
+                <div>
+                  <input class="input" id="hoiMonth" inputmode="decimal" value="0" />
+                  <div class="hint">Homeowner's Insurance (Monthly)</div>
+                </div>
+                <div>
+                  <input class="input" id="hoaMonth" inputmode="decimal" value="0" />
+                  <div class="hint">HOA Fees (Monthly)</div>
+                </div>
+              </div>
+
+              <div class="split" style="margin-top:10px;">
+                <div>
+                  <input class="input" id="pmiMonth" inputmode="decimal" value="0" />
+                  <div class="hint">PMI (Monthly)</div>
+                </div>
+                <div>
+                  <input class="input" id="hoiPct" inputmode="decimal" value="0" />
+                  <div class="hint">Effective Insurance (% of Price per Year)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="calcBtn" type="button">Calculate</button>
+            <button class="btn" id="resetBtn" type="button">Reset</button>
+            <button class="btn" id="amortBtn" type="button">View Amortization Table</button>
+          </div>
+
+          <div class="hint" style="margin-top:10px;">
+            Tip. If you use Effective Insurance, it will override the monthly insurance value.
+          </div>
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Estimated Monthly</h2>
+              <div class="sub">Based on your inputs.</div>
+            </div>
+            <div class="sub" style="text-align:right;">
+              Updated instantly.
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="metric">
+              <div class="k">Total Estimated Monthly Payment</div>
+              <div class="v" id="totalMonthly">$0</div>
+              <div class="s" id="loanSummary">Loan amount: $0</div>
+            </div>
+
+            <div class="mini">
+              <div class="lineitem">
+                <div class="k">Principal and Interest</div>
+                <div class="v" id="piMonth">$0</div>
+              </div>
+              <div class="lineitem">
+                <div class="k">Property Tax</div>
+                <div class="v" id="taxMonth">$0</div>
+              </div>
+              <div class="lineitem">
+                <div class="k">Homeowner's Insurance</div>
+                <div class="v" id="hoiOut">$0</div>
+              </div>
+              <div class="lineitem">
+                <div class="k">PMI</div>
+                <div class="v" id="pmiOut">$0</div>
+              </div>
+              <div class="lineitem">
+                <div class="k">HOA Fees</div>
+                <div class="v" id="hoaOut">$0</div>
+              </div>
+              <div class="lineitem">
+                <div class="k">Down Payment</div>
+                <div class="v" id="downOut">$0</div>
+              </div>
+            </div>
+
+            <div class="barwrap" style="margin-top:12px;">
+              <div class="barhead">
+                <div class="t">Payment Breakdown</div>
+                <div class="p" id="pctLine">P and I 0%. Taxes 0%.</div>
+              </div>
+
+              <div class="bar" aria-label="Breakdown bar">
+                <div class="seg pi" id="segPI" style="width:0%"></div>
+                <div class="seg tax" id="segTax" style="width:0%"></div>
+                <div class="seg hoi" id="segHOI" style="width:0%"></div>
+                <div class="seg pmi" id="segPMI" style="width:0%"></div>
+                <div class="seg hoa" id="segHOA" style="width:0%"></div>
+              </div>
+
+              <div class="legend">
+                <div class="legrow">
+                  <div class="tag"><span class="swatch pi"></span>Principal and Interest</div>
+                  <div id="legPI">$0</div>
+                </div>
+                <div class="legrow">
+                  <div class="tag"><span class="swatch tax"></span>Taxes</div>
+                  <div id="legTax">$0</div>
+                </div>
+                <div class="legrow">
+                  <div class="tag"><span class="swatch hoi"></span>Homeowner's Insurance</div>
+                  <div id="legHOI">$0</div>
+                </div>
+                <div class="legrow">
+                  <div class="tag"><span class="swatch pmi"></span>PMI</div>
+                  <div id="legPMI">$0</div>
+                </div>
+                <div class="legrow">
+                  <div class="tag"><span class="swatch hoa"></span>HOA Fees</div>
+                  <div id="legHOA">$0</div>
+                </div>
+              </div>
+
+              <div class="hint" style="margin-top:10px;">
+                Estimates only. Ask your lender for official numbers and closing costs.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="contact">
+          <div class="card-head">
+            <div>
+              <h2>Contact</h2>
+              <div class="sub">Questions, numbers, or next steps.</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div style="font-weight:800; color:var(--purple);">Rosali Zaldivar Carvajal</div>
+            <div style="color:rgba(0,0,0,0.62); font-size:12px; margin-top:4px;">REALTORS® | The Agency Team</div>
+
+            <div style="margin-top:10px; font-size:13px;">
+              <div><span style="color:rgba(0,0,0,0.62);">Mobile:</span> <a href="tel:13463030139" style="text-decoration:none;">(346) 303-0139</a></div>
+              <div style="margin-top:6px;"><span style="color:rgba(0,0,0,0.62);">Email:</span> <a href="mailto:rosalizaldivar@theagencyteamre.com" style="text-decoration:none;">rosalizaldivar@theagencyteamre.com</a></div>
+              <div style="margin-top:6px;"><span style="color:rgba(0,0,0,0.62);">Brokerage Website:</span> <a href="https://theagencyteamre.com" target="_blank" rel="noopener" style="text-decoration:none;">theagencyteamre.com</a></div>
+              <div style="margin-top:6px;"><span style="color:rgba(0,0,0,0.62);">Address:</span> 1111 N. Loop W. Houston, TX 77008 Suite 860</div>
+              <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+                <a class="btn" href="https://www.har.com/mhf/terms/dispBrokerInfo?sitetype=aws&cid=815129" target="_blank" rel="noopener" style="text-decoration:none;">TREC Brokerage Services</a>
+                <a class="btn" href="https://content.harstatic.com/pdf/TREC_CPN.pdf" target="_blank" rel="noopener" style="text-decoration:none;">TREC Consumer Protection</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="mortgages">
+      <h3>Get Informed About Different Mortgages</h3>
+      <p>Check out the details to opt for the right type of mortgage based on your financial situation.</p>
+
+      <div class="tablecard">
+        <div class="tablehead">
+          <div>
+            <strong>Mortgage comparison table</strong>
+            <div><small>APR and down payment examples can vary by lender and borrower profile.</small></div>
+          </div>
+          <div>
+            <span class="pill">Quick reference</span>
+          </div>
+        </div>
+
+        <div class="tablewrap" aria-label="Mortgage types table">
+          <table>
+            <thead>
+              <tr>
+                <th>Loan Type</th>
+                <th>Current Average APR</th>
+                <th>Minimum Down Payment</th>
+                <th>Features</th>
+                <th>When Should You Choose It?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>30-year Fixed</td>
+                <td>7.11%</td>
+                <td>5%</td>
+                <td>
+                  Fixed interest rate and payments over the loan period.<br>
+                  Most opted for mortgage.<br>
+                  Rate is usually low.
+                </td>
+                <td>If you want a long-term mortgage with a fixed rate and low payments.</td>
+              </tr>
+
+              <tr>
+                <td>15-Year Fixed</td>
+                <td>6.26%</td>
+                <td>5%</td>
+                <td>
+                  Less number of payments than a 30-year mortgage.<br>
+                  Less interest is paid.<br>
+                  The amount of payments is higher.
+                </td>
+                <td>If you want to pay off your loan quicker than 30 years.</td>
+              </tr>
+
+              <tr>
+                <td>10/1 ARM</td>
+                <td>6.18%</td>
+                <td>10%</td>
+                <td>
+                  Like a 30-year mortgage.<br>
+                  Hybrid mortgage, fixed and adjustable.<br>
+                  Fixed interest rate for first 10 years then adjustable for the remaining time.
+                </td>
+                <td>If you want to sell your home within a period of 10 years.</td>
+              </tr>
+
+              <tr>
+                <td>7/1 ARM</td>
+                <td>5.94%</td>
+                <td>10%</td>
+                <td>
+                  Hybrid model.<br>
+                  Fixed rate for 7 years.<br>
+                  Adjustable rate for the rest of the years based on the set index and lender margin.
+                </td>
+                <td>If you want to sell your home within a period of 7 years.</td>
+              </tr>
+
+              <tr>
+                <td>5/1 ARM</td>
+                <td>5.80%</td>
+                <td>10%</td>
+                <td>
+                  Hybrid model.<br>
+                  Fixed rate for first five years.<br>
+                  Adjustable rate after 5 years of the loan.
+                </td>
+                <td>If you want to sell your home within a period of 5 years.</td>
+              </tr>
+
+              <tr>
+                <td>FHA 30-Year Fixed</td>
+                <td>7.06%</td>
+                <td>3.5%</td>
+                <td>
+                  Government supported.<br>
+                  Insured by the Federal Housing Administration (FHA).<br>
+                  Locked interest rate, same interest payments.<br>
+                  Mortgage insurance is required.
+                </td>
+                <td>If your credit score is not strong and you need government assistance.</td>
+              </tr>
+
+              <tr>
+                <td>VA 30-Year Fixed</td>
+                <td>6.48%</td>
+                <td>0%</td>
+                <td>
+                  For veterans and military people.<br>
+                  PMI is not a prerequisite.<br>
+                  VA funding fee is sometimes there.
+                </td>
+                <td>If you belong or belonged to the military.</td>
+              </tr>
+
+              <tr>
+                <td>Jumbo 30-Year Fixed</td>
+                <td>7.13%</td>
+                <td>Varies by loan amount</td>
+                <td>
+                  Loan amount exceeds conforming loan limit.<br>
+                  High-valued and pricey homes.
+                </td>
+                <td>If you are going for an expensive property.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="footnote">
+          * The down payment may vary as per different lenders, investors, or insurers of the loan.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="mark" aria-label="RZC"><span>RZC</span></div>
+          <div>
+            <div style="font-weight:800; color:var(--purple);">COPYRIGHT © 2026</div>
+            <div style="color:rgba(0,0,0,0.62);">All information is subject to change and should be independently verified.</div>
+          </div>
+        </div>
+        <div style="color:rgba(0,0,0,0.62);">Equal Housing Opportunity</div>
+      </div>
+
+      <div style="margin-top:10px; color:rgba(0,0,0,0.62);">
+        <a href="https://www.har.com/mhf/terms/dispBrokerInfo?sitetype=aws&cid=815129" target="_blank" rel="noopener">TREC Brokerage Services</a>
+        <span style="color:rgba(0,0,0,0.35); padding:0 8px;">|</span>
+        <a href="https://content.harstatic.com/pdf/TREC_CPN.pdf" target="_blank" rel="noopener">TREC Consumer Protection Notice</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="amortModal" aria-hidden="true">
+    <div class="modalcard" role="dialog" aria-label="Amortization table">
+      <div class="modalhead">
+        <div class="t">Amortization Table</div>
+        <button class="xbtn" type="button" id="closeAmort">Close</button>
+      </div>
+      <div class="modalbody">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:10px;">
+          <div style="color:rgba(0,0,0,0.72); font-size:12px;">
+            <span style="font-weight:800; color:var(--purple);" id="amortLoan">$0</span>
+            <span style="color:rgba(0,0,0,0.50); padding:0 6px;">|</span>
+            <span id="amortMeta">Rate 0% for 0 months</span>
+          </div>
+
+          <button class="btn" type="button" onclick="window.print()">Print or Save as PDF</button>
+        </div>
+
+        <table class="amt" aria-label="Amortization schedule">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Payment</th>
+              <th>Principal</th>
+              <th>Interest</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody id="amortBody"></tbody>
+        </table>
+
+        <div class="hint" style="margin-top:10px;">
+          This table shows principal and interest only. Taxes, insurance, PMI, and HOA are not included in the amortization schedule.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function n(v){
+      var x = Number(String(v).replace(/[^0-9.]/g,''));
+      return isFinite(x) ? x : 0;
+    }
+
+    function money(v){
+      var x = isFinite(v) ? v : 0;
+      return x.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+    }
+
+    function money2(v){
+      var x = isFinite(v) ? v : 0;
+      return x.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
+    }
+
+    function clampPct(x){
+      if(!isFinite(x)) return 0;
+      if(x < 0) return 0;
+      if(x > 100) return 100;
+      return x;
+    }
+
+    function syncDownFromPct(){
+      var price = n(document.getElementById('price').value);
+      var pct = clampPct(n(document.getElementById('downPct').value));
+      var amt = price * (pct/100);
+      document.getElementById('downAmt').value = Math.round(amt);
+    }
+
+    function syncDownFromAmt(){
+      var price = n(document.getElementById('price').value);
+      var amt = n(document.getElementById('downAmt').value);
+      var pct = price > 0 ? (amt/price)*100 : 0;
+      document.getElementById('downPct').value = (Math.round(pct * 100) / 100);
+    }
+
+    function syncTermFromYears(){
+      var years = Math.max(0, Math.round(n(document.getElementById('termYears').value)));
+      document.getElementById('termMonths').value = years * 12;
+    }
+
+    function syncTermFromMonths(){
+      var months = Math.max(0, Math.round(n(document.getElementById('termMonths').value)));
+      document.getElementById('termYears').value = (Math.round((months/12) * 100) / 100);
+    }
+
+    function calcPI(loan, annualRatePct, months){
+      var r = (annualRatePct/100)/12;
+      if(months <= 0) return 0;
+      if(r === 0) return loan / months;
+      var pow = Math.pow(1+r, months);
+      return loan * (r * pow) / (pow - 1);
+    }
+
+    function effectiveHOIMonth(price, hoiPct){
+      if(hoiPct <= 0) return 0;
+      var annual = price * (hoiPct/100);
+      return annual / 12;
+    }
+
+    function update(){
+      var price = n(document.getElementById('price').value);
+      var downAmt = n(document.getElementById('downAmt').value);
+      var months = Math.max(0, Math.round(n(document.getElementById('termMonths').value)));
+      var rate = n(document.getElementById('rate').value);
+
+      var taxYear = n(document.getElementById('taxYear').value);
+      var taxMonth = taxYear / 12;
+
+      var hoiMonthInput = n(document.getElementById('hoiMonth').value);
+      var hoiPct = n(document.getElementById('hoiPct').value);
+      var hoiMonth = hoiPct > 0 ? effectiveHOIMonth(price, hoiPct) : hoiMonthInput;
+
+      var pmiMonth = n(document.getElementById('pmiMonth').value);
+      var hoaMonth = n(document.getElementById('hoaMonth').value);
+
+      var loan = Math.max(0, price - downAmt);
+      var pi = calcPI(loan, rate, months);
+      var total = pi + taxMonth + hoiMonth + pmiMonth + hoaMonth;
+
+      document.getElementById('totalMonthly').textContent = money(total) + "/mo";
+      document.getElementById('piMonth').textContent = money(pi);
+      document.getElementById('taxMonth').textContent = money(taxMonth);
+      document.getElementById('hoiOut').textContent = money(hoiMonth);
+      document.getElementById('pmiOut').textContent = money(pmiMonth);
+      document.getElementById('hoaOut').textContent = money(hoaMonth);
+      document.getElementById('downOut').textContent = money(downAmt);
+
+      document.getElementById('loanSummary').textContent =
+        "Loan amount: " + money(loan) + " | Term: " + months + " months | Rate: " + (Math.round(rate*100)/100) + "%";
+
+      var totalSafe = total > 0 ? total : 1;
+
+      var pctPI = (pi/totalSafe)*100;
+      var pctTax = (taxMonth/totalSafe)*100;
+
+      document.getElementById('pctLine').textContent =
+        "P and I " + (Math.round(pctPI*10)/10) + "%. Taxes " + (Math.round(pctTax*10)/10) + "%.";
+
+      function setSeg(id, val){
+        document.getElementById(id).style.width = (Math.max(0, Math.min(100, val))) + "%";
+      }
+
+      setSeg('segPI', (pi/totalSafe)*100);
+      setSeg('segTax', (taxMonth/totalSafe)*100);
+      setSeg('segHOI', (hoiMonth/totalSafe)*100);
+      setSeg('segPMI', (pmiMonth/totalSafe)*100);
+      setSeg('segHOA', (hoaMonth/totalSafe)*100);
+
+      document.getElementById('legPI').textContent = money(pi);
+      document.getElementById('legTax').textContent = money(taxMonth);
+      document.getElementById('legHOI').textContent = money(hoiMonth);
+      document.getElementById('legPMI').textContent = money(pmiMonth);
+      document.getElementById('legHOA').textContent = money(hoaMonth);
+
+      buildAmortTable(loan, rate, months, pi);
+      document.getElementById('amortLoan').textContent = "Loan: " + money(loan);
+      document.getElementById('amortMeta').textContent = "Rate " + (Math.round(rate*100)/100) + "% for " + months + " months";
+    }
+
+    function buildAmortTable(loan, annualRatePct, months, payment){
+      var tbody = document.getElementById('amortBody');
+      tbody.innerHTML = "";
+
+      var r = (annualRatePct/100)/12;
+      var bal = loan;
+
+      if(months <= 0 || loan <= 0){
+        var tr0 = document.createElement('tr');
+        tr0.innerHTML = "<td colspan='5' style='text-align:left; padding:12px; color:rgba(0,0,0,0.62);'>Enter valid inputs to view the amortization schedule.</td>";
+        tbody.appendChild(tr0);
+        return;
+      }
+
+      for(var i=1; i<=months; i++){
+        var interest = r === 0 ? 0 : bal * r;
+        var principal = payment - interest;
+
+        if(principal > bal){
+          principal = bal;
+          payment = principal + interest;
+        }
+
+        bal = Math.max(0, bal - principal);
+
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          "<td style='text-align:left;'>" + i + "</td>" +
+          "<td>" + money2(payment) + "</td>" +
+          "<td>" + money2(principal) + "</td>" +
+          "<td>" + money2(interest) + "</td>" +
+          "<td>" + money2(bal) + "</td>";
+
+        tbody.appendChild(tr);
+
+        if(bal <= 0) break;
+      }
+    }
+
+    function openModal(){
+      var m = document.getElementById('amortModal');
+      m.classList.add('open');
+      m.setAttribute('aria-hidden','false');
+    }
+
+    function closeModal(){
+      var m = document.getElementById('amortModal');
+      m.classList.remove('open');
+      m.setAttribute('aria-hidden','true');
+    }
+
+    document.getElementById('downPct').addEventListener('input', function(){ syncDownFromPct(); update(); });
+    document.getElementById('downAmt').addEventListener('input', function(){ syncDownFromAmt(); update(); });
+
+    document.getElementById('termYears').addEventListener('input', function(){ syncTermFromYears(); update(); });
+    document.getElementById('termMonths').addEventListener('input', function(){ syncTermFromMonths(); update(); });
+
+    ['price','rate','taxYear','hoiMonth','hoiPct','pmiMonth','hoaMonth'].forEach(function(id){
+      document.getElementById(id).addEventListener('input', update);
+    });
+
+    document.getElementById('calcBtn').addEventListener('click', update);
+
+    document.getElementById('resetBtn').addEventListener('click', function(){
+      document.getElementById('price').value = 400000;
+      document.getElementById('downAmt').value = 80000;
+      document.getElementById('downPct').value = 20;
+      document.getElementById('termMonths').value = 360;
+      document.getElementById('termYears').value = 30;
+      document.getElementById('rate').value = 5.98;
+      document.getElementById('taxYear').value = 2800;
+      document.getElementById('hoiMonth').value = 0;
+      document.getElementById('hoiPct').value = 0;
+      document.getElementById('pmiMonth').value = 0;
+      document.getElementById('hoaMonth').value = 0;
+      update();
+    });
+
+    document.getElementById('amortBtn').addEventListener('click', function(){
+      update();
+      openModal();
+    });
+
+    document.getElementById('closeAmort').addEventListener('click', closeModal);
+
+    document.getElementById('amortModal').addEventListener('click', function(e){
+      if(e.target === this) closeModal();
+    });
+
+    window.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') closeModal();
+    });
+
+    update();
+  </script>
+</body>
+</html>
